@@ -34,6 +34,8 @@ Not affiliated with Y Combinator.
 - Thumbnail images are loaded from the image hosts the API returns, with no referrer. Those hosts see your IP address.
 - The viewer shows the same image that the thumbnail already loaded, so it sends nothing new. Opening the story (title link or Ctrl+click) is an ordinary link navigation to the story's own URL.
 
+See [PRIVACY.md](PRIVACY.md) for the full statement.
+
 ## Known limits
 
 - Depends on HN's current markup (`tr.athing.submission`, `.titleline`, the subtext row after each story). A markup change breaks the feature silently.
@@ -45,8 +47,10 @@ Not affiliated with Y Combinator.
 
 Offline regression tests (pytest + Playwright, Chromium with the extension loaded). No network access: all requests are served or aborted by the test.
 
+From the repository root:
+
 ```
-cd D:/Projects/hn-previews && uv run --no-project --with pytest --with playwright python -m pytest tests -q
+uv run --no-project --with pytest --with playwright python -m pytest tests -q
 ```
 
 Set `HNP_EXT_DIR` to a copy of the extension folder to run the suite against that copy instead.
