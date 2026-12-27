@@ -1,0 +1,124 @@
+/* Thumbnail column. Fixed size from the start so nothing shifts when images arrive. */
+.hnp-thumb-cell {
+  width: 112px;
+  padding: 3px 8px 0 0;
+  vertical-align: top;
+}
+
+.hnp-thumb {
+  position: relative;
+  display: block;
+  width: 112px;
+  height: 63px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #e3e3dc;
+  font: 20px/63px Verdana, Geneva, sans-serif;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* HN's a:link / a:visited rules are black and would win over a plain .hnp-thumb rule. */
+.hnp-thumb:link,
+.hnp-thumb:visited {
+  color: #828282;
+}
+
+/* Loaded thumbnail: a button that opens the viewer. */
+.hnp-thumb.hnp-viewable {
+  cursor: zoom-in;
+}
+
+.hnp-thumb:focus-visible {
+  outline: 2px solid #ff6600;
+  outline-offset: 2px;
+}
+
+.hnp-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.2s ease;
+}
+
+/* Mouse devices only: on touch, :hover can stick after a tap. */
+@media (hover: hover) {
+  .hnp-thumb:hover img {
+    transform: scale(1.1);
+  }
+}
+
+/* Hover preview card. One shared element, fixed position, placed by content.js. */
+.hnp-card {
+  visibility: hidden;
+  position: fixed;
+  z-index: 99;
+  box-sizing: border-box;
+  width: 360px;
+  max-width: 80vw;
+  padding: 6px;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s ease, visibility 0.16s ease;
+}
+
+.hnp-card.hnp-card-open {
+  visibility: visible;
+  opacity: 1;
+}
+
+.hnp-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 60vh;
+  object-fit: contain;
+  border-radius: 3px;
+}
+
+.hnp-card-domain {
+  margin-top: 6px;
+  padding: 0 2px;
+  overflow: hidden;
+  color: #555;
+  font: 12px/1.3 Verdana, Geneva, sans-serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hnp-thumb img,
+  .hnp-card {
+    transition: none;
+  }
+}
+
+/* Description under the title, two lines at most. */
+.hnp-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-width: 80ch;
+  margin-top: 2px;
+  color: #828282;
+  font-size: 9pt;
+}
+
+@media (max-width: 749px) {
+  .hnp-thumb-cell {
+    width: 72px;
+  }
+
+  .hnp-thumb {
+    width: 72px;
+    height: 41px;
+    font-size: 14px;
+    line-height: 41px;
+  }
+}
