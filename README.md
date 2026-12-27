@@ -1,5 +1,7 @@
 # HN Previews
 
+![HN Previews on the Hacker News front page](docs/screenshots/01-front-page.png)
+
 A Chrome/Edge extension that adds a 112×63 thumbnail and a short description to each story on [news.ycombinator.com](https://news.ycombinator.com/), and a full-screen viewer for the thumbnail's picture. Listing pages only (`/news`, `/show`, `/ask`, etc.); item pages are left unchanged.
 
 Not affiliated with Y Combinator.
