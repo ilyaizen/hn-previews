@@ -2,6 +2,8 @@
 
 A Chrome/Edge extension that adds a 112×63 thumbnail and a short description to each story on [news.ycombinator.com](https://news.ycombinator.com/), and a full-screen viewer for the thumbnail's picture. Listing pages only (`/news`, `/show`, `/ask`, etc.); item pages are left unchanged.
 
+Not affiliated with Y Combinator.
+
 ## Install (load unpacked)
 
 1. Open `chrome://extensions` (or `edge://extensions`).
